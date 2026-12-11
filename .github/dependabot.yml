@@ -4,21 +4,41 @@ updates:
     directory: "/"
     open-pull-requests-limit: 20
     schedule:
-      interval: "daily"
+      interval: "monthly"
       time: "09:00"
       timezone: "America/New_York"
     commit-message:
-      prefix: "[github-actions] "      
+      prefix: "[github-actions] "
+    groups:
+      github-actions-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+      github-actions-major:
+        update-types:
+          - "major"
   - package-ecosystem: "bundler"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "monthly"
       time: "08:30"
       timezone: "America/New_York"
     versioning-strategy: increase
     open-pull-requests-limit: 20
     insecure-external-code-execution: deny
     allow:
-      - dependency-type: "all"    
+      - dependency-type: "all"
     commit-message:
-      prefix: "[bundler] "      
+      prefix: "[bundler] "
+    groups:
+      bundler-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      bundler-major:
+        patterns:
+          - "*"
+        update-types:
+          - "major"
