@@ -31,21 +31,6 @@ updates:
     commit-message:
       prefix: "[bundler] "
     groups:
-      rails-minor-patch:
-        patterns:
-          - "rails"
-          - "active*"
-          - "action*"
-        update-types:
-          - "minor"
-          - "patch"
-      rails-major:
-        patterns:
-          - "rails"
-          - "active*"
-          - "action*"
-        update-types:
-          - "major"
       bundler-minor-patch:
         patterns:
           - "*"
